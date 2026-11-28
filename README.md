@@ -1,48 +1,48 @@
 # nvim
 
-Konfigurasi **Neovim** pribadi — migrasi dari lazy.nvim ke **`vim.pack`** bawaan (native plugin management, Neovim 0.12+), dengan struktur modular berbasis Lua.
+A personal **Neovim** configuration, migrated from lazy.nvim to the native **`vim.pack`** plugin manager (Neovim 0.12+), with a modular Lua structure.
 
-## Karakteristik
+## Highlights
 
-- **Plugin manager native** (`vim.pack`) — tanpa dependency pihak ketiga untuk manajemen plugin
-- **Auto-loading plugin modular**: setiap file di `lua/plugins/*.lua` dimuat otomatis (kecuali `init.lua`)
-- Leader key: `,` (bukan default spasi)
-- LSP native (folder `lsp/`): `lua_ls`, `emmet_language_server`
-- Nerd Font dipersyaratkan (`vim.g.have_nerd_font = true`)
+- **Native plugin management** (`vim.pack`), no third-party plugin manager dependency
+- **Modular auto-loading**: every file in `lua/plugins/*.lua` is loaded automatically (except `init.lua`)
+- Leader key: `,`
+- Native LSP (`lsp/` folder): `lua_ls`, `emmet_language_server`
+- Requires a Nerd Font (`vim.g.have_nerd_font = true`)
 
-## Plugin (dari `lua/plugins/`)
+## Plugins (from `lua/plugins/`)
 
-autopairs, autotag, bufferline, comments, completion, copilot, debug, fidget, folding, formatters, gitsigns, indent, linter, mini (statusline/UI), dan lainnya — lihat folder `lua/plugins/` untuk daftar lengkap.
+autopairs, autotag, bufferline, comments, completion, copilot, debug, fidget, folding, formatters, gitsigns, indent, linter, mini (statusline/UI), and more. See the `lua/plugins/` folder for the full list.
 
-## Opsi Editor Utama
+## Key Editor Options
 
-- Relative number + cursorline, clipboard `unnamedplus`, undo persistent
-- Smart case search, indent 2 spasi, `laststatus=3` (global statusline)
-- Scroll offset 10, confirm dialog, split kanan/bawah
+- Relative numbers + cursorline, `unnamedplus` clipboard, persistent undo
+- Smart case search, 2-space indent, `laststatus=3` (global statusline)
+- Scroll offset 10, confirm dialogs, splits open right/below
 
-## Instalasi
+## Installation
 
 ```bash
 git clone https://github.com/maybeenang/nvim.git ~/.config/nvim
 ```
 
-Buka Neovim — plugin akan di-download oleh `vim.pack` pada menjalankan pertama (jalankan `:pack.updateall` bila perlu sinkronisasi). Pastikan Nerd Font terpasang di terminal.
+Open Neovim; `vim.pack` downloads plugins on first run (use `:pack.updateall` if a manual sync is needed). Make sure a Nerd Font is installed in your terminal.
 
-## Struktur
+## Structure
 
 ```
 ├── init.lua              # Entry point (loader, leader key)
-├── health.lua            # Health check kustom
-├── lsp/                  # Konfigurasi LSP server
+├── health.lua            # Custom health check
+├── lsp/                  # LSP server configurations
 └── lua/
     ├── config/           # options, keymap, diagnostic, augroup
-    └── plugins/          # Satu file per plugin (auto-loaded)
+    └── plugins/          # One file per plugin (auto-loaded)
 ```
 
-## Format
+## Formatting
 
-Stylua terkonfigurasi (`.stylua.toml`) — jalankan `stylua .` sebelum commit.
+Stylua is configured (`.stylua.toml`); run `stylua .` before committing.
 
-## Lisensi
+## License
 
-Tidak dideklarasikan — konfigurasi pribadi, gunakan bebas sebagai referensi.
+No license declared. Personal configuration, feel free to use it as a reference.

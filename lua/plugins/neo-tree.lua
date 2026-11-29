@@ -22,15 +22,8 @@ require('neo-tree').setup {
     sync = 'global',
   },
   close_if_last_window = true,
-  default_component_configs = {
-    icon = {
-      use_filtered_colors = false,
-    },
-    name = {
-      use_filtered_colors = false,
-    },
-  },
   filesystem = {
+    use_libuv_file_watcher = true,
     filtered_items = {
       visible = true,
     },
@@ -51,5 +44,39 @@ require('neo-tree').setup {
       { source = 'buffers' },
     },
     truncation_character = '…', -- character to use when truncating the tab label
+  },
+  renderers = {
+    file = {
+      { 'indent' },
+      { 'icon' },
+      { 'name', use_git_status_colors = true },
+      { 'diagnostics' },
+      { 'git_status' },
+    },
+  },
+  components = {
+    name = function(config, node, state)
+      local text = node.name
+      local highlight = config.highlight or 'NeoTreeFileName'
+
+      -- cek diagnostic severity untuk file ini
+      local diag_lookup = state.diagnostics_lookup or {}
+      local diag = diag_lookup[node:get_id()]
+
+      if diag then
+        local severity_map = {
+          [vim.diagnostic.severity.ERROR] = 'DiagnosticError',
+          [vim.diagnostic.severity.WARN] = 'DiagnosticWarn',
+          [vim.diagnostic.severity.INFO] = 'DiagnosticInfo',
+          [vim.diagnostic.severity.HINT] = 'DiagnosticHint',
+        }
+        highlight = severity_map[diag.severity_number] or highlight
+      end
+
+      return {
+        text = text,
+        highlight = highlight,
+      }
+    end,
   },
 }

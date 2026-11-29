@@ -44,5 +44,9 @@ do
   vim.o.expandtab = true
   vim.o.smartindent = true
   vim.o.autoindent = true
-  vim.o.wrap = false
+  vim.o.wrap = true
+
+  -- highlight row
+  vim.o.cursorline = true
+  vim.opt.cursorcolumn = true -- Highlights the current column
 end

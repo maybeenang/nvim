@@ -1,13 +1,28 @@
--- [[ Configure Treesitter ]]
---  Used to highlight, edit, and navigate code
---
---  See `:help nvim-treesitter-intro`
-
 -- NOTE: You can also specify a branch or a specific commit
-vim.pack.add { { src = Gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
+vim.pack.add {
+  { src = Gh 'nvim-treesitter/nvim-treesitter', version = 'main' },
+  { src = Gh 'davidmh/mdx.nvim' },
+}
 
 -- Ensure basic parsers are installed
-local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+local parsers = {
+  'bash',
+  'blade',
+  'c',
+  'css',
+  'diff',
+  'html',
+  'javascript',
+  'lua',
+  'luadoc',
+  'markdown',
+  'markdown_inline',
+  'php',
+  'php_only',
+  'query',
+  'vim',
+  'vimdoc',
+}
 require('nvim-treesitter').install(parsers)
 
 ---@param buf integer

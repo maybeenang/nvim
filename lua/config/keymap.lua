@@ -45,3 +45,7 @@ vim.api.nvim_set_keymap('n', '<c-/>', 'gcc', { noremap = false })
 vim.api.nvim_set_keymap('v', '<c-/>', 'gc', { noremap = false })
 -- add comment while instert mode
 vim.api.nvim_set_keymap('i', '<c-/>', '<esc>gcci', { noremap = false })
+
+-- move up and down with wrapped lines
+vim.keymap.set({ 'n' }, 'j', 'gj', { noremap = true })
+vim.keymap.set({ 'n' }, 'k', 'gk', { noremap = true })

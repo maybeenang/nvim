@@ -127,8 +127,12 @@ cmp.setup {
   },
   snippets = { preset = 'luasnip' },
   sources = {
-    default = { 'lsp', 'snippets', 'buffer', 'path', 'omni' },
+    default = { 'lsp', 'blade-nav', 'snippets', 'buffer', 'path' },
     providers = {
+      ['blade-nav'] = {
+        name = 'blade-nav',
+        module = 'blade-nav.integrations.blink',
+      },
       snippets = {
         max_items = 5,
       },

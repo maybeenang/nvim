@@ -52,10 +52,12 @@ local ensure_installed = {
   'lua-language-server',
   'stylua',
   'prettierd',
+  'blade-formatter',
   'gopls',
   'intelephense',
   'laravel-ls',
   'emmet-language-server',
+  'css-lsp',
 }
 
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -68,4 +70,9 @@ vim.lsp.enable {
   -- 'ts_ls',
   'emmet_language_server',
   'vtsls',
+  'tailwindcss',
+  'sqls',
+  'astro',
+  'cssls',
+  'yamlls',
 }

@@ -1,16 +1,32 @@
 vim.pack.add { Gh 'stevearc/conform.nvim' }
+
 require('conform').setup {
   formatters_by_ft = {
     lua = { 'stylua' },
-    typescript = { 'prettierd', stop_after_first = true },
-    typescriptreact = { 'prettierd', stop_after_first = true },
+    blade = { 'blade-formatter' },
+    javascript = { 'prettierd', 'biome', stop_after_first = true },
+    javascriptreact = { 'prettierd', 'biome', stop_after_first = true },
+    typescript = { 'prettierd', 'biome', stop_after_first = true },
+    typescriptreact = { 'prettierd', 'biome', stop_after_first = true },
+    json = { 'prettierd', 'biome', stop_after_first = true },
+    jsonc = { 'prettierd', 'biome', stop_after_first = true },
+    astro = { 'prettierd', 'biome', stop_after_first = false },
+    yaml = { 'prettierd' },
     go = {
-      'gofmt',
       'goimports-reviser',
-      'golines',
+      'gofmt',
+      stop_after_first = true,
     },
+    sql = { 'sql-formatter' },
   },
   formatters = {
+    -- Menambahkan kondisi khusus untuk Biome
+    biome = {
+      condition = function(self, ctx)
+        -- Hanya aktif jika menemukan biome.json atau biome.jsonc di direktori proyek
+        return vim.fs.find({ 'biome.json', 'biome.jsonc' }, { path = ctx.filename, upward = true })[1] ~= nil
+      end,
+    },
     ['goimports-reviser'] = {
       command = 'goimports-reviser',
       args = { '-rm-unused', '-set-alias', '-format', '$FILENAME' },
@@ -21,10 +37,18 @@ require('conform').setup {
   format_after_save = function(bufnr)
     local enabled_filetypes = {
       lua = true,
+      javascript = true,
+      javascriptreact = true,
       typescript = true,
       typescriptreact = true,
       go = true,
       php = true,
+      blade = true,
+      json = true,
+      jsonc = true,
+      sql = true,
+      astro = true,
+      yaml = true,
     }
     if enabled_filetypes[vim.bo[bufnr].filetype] then
       return {
@@ -37,9 +61,6 @@ require('conform').setup {
       return nil
     end
   end,
-  default_format_opts = {
-    lsp_format = 'fallback', -- Use external formatters if configured below, otherwise use LSP formatting. Set to `false` to disable LSP formatting entirely.
-  },
 }
 
 vim.keymap.set({ 'n', 'v' }, '<leader>f', function() require('conform').format { async = true } end, { desc = '[F]ormat buffer' })
@@ -53,5 +74,6 @@ vim.api.nvim_create_user_command('Format', function(args)
       ['end'] = { args.line2, end_line:len() },
     }
   end
-  require('conform').format { async = true, lsp_format = 'fallback', range = range, quite = true }
+  -- Memperbaiki sedikit typo: 'quite = true' menjadi 'quiet = true'
+  require('conform').format { async = true, lsp_format = 'fallback', range = range, quiet = true }
 end, { range = true })
